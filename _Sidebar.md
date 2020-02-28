@@ -1,6 +1,6 @@
 **CONTENTS:**
 -----
-[HOME](/)<BR>
+[HOME](../wiki/)<BR>
 [Datasheet](Datasheet)<BR>
 [FAQ](FAQ)<BR>
 [**Getting Started:**](GettingStarted)
