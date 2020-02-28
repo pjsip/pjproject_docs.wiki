@@ -1,9 +1,8 @@
-[HOME](/)
-
-[Datasheet](Datasheet)
-
-[FAQ](FAQ)
-
+**CONTENTS:**
+-----
+[HOME](/)<BR>
+[Datasheet](Datasheet)<BR>
+[FAQ](FAQ)<BR>
 [**Getting Started:**](GettingStarted)
   - Android
   - iOS
