@@ -1,7 +1,10 @@
-- HOME
-- Datasheet
-- FAQ
-- **Getting Started**
+[HOME](/)
+
+[Datasheet](Datasheet)
+
+[FAQ](FAQ)
+
+[**Getting Started:**](GettingStarted)
   - Android
   - iOS
   - Mac OS
@@ -13,7 +16,8 @@
     - BlackBerry 10 (BB10)
     - Nokia S60/Symbian
     - Windows Phone
-- **Features Guide**
+
+**Features Guide:**
   - **Video**
   - Media:
     - Opus codec
@@ -32,6 +36,8 @@
     - Handling SIP redirection
     - URI escaping info
     - Using SIP TCP
-- Troubleshooting
+
+Troubleshooting:
   - ICE negotiation failure
-- License
+
+License
