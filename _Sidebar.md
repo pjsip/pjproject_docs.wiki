@@ -1,4 +1,4 @@
-**CONTENTS:**
+Contents:
 -----
 [HOME](../wiki/)<BR>
 [Datasheet](Datasheet)<BR>
