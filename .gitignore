@@ -1,0 +1,5 @@
+.*.html
+.*
+!.gitignore
+import/trac.*
+import/wiki
