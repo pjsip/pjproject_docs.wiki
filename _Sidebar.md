@@ -3,7 +3,7 @@ Contents:
 [HOME](../wiki/)<BR>
 [Datasheet](Datasheet)<BR>
 [FAQ](FAQ)<BR>
-[**Getting Started:**](GettingStarted)
+[**Getting Started:**](Getting-Started)
   - Android
   - iOS
   - Mac OS

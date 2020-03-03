@@ -1,5 +1,7 @@
 # Getting Started: Building and Using PJSIP and PJMEDIA
- * For any questions, they may already be answered on our [Frequently Asked Questions](FAQ) page.
+ * [Disk space requirements](Getting-Started-Dir/Disk-Space)
+ * [Download source](Getting-Started-Dir/Download-Source)
+ * [Build preparation](Getting-Started-Dir/Build-Preparation)
  * If you are developing on desktop platforms:
    * [Microsoft Windows](Getting-Started/Windows)
    * [Linux](Getting-Started/Autoconf)
