@@ -56,7 +56,7 @@ def gitauthor(author):
 def convert_wiki_link(link):
     if link.startswith('wiki:'):
         link = link[5:]
-    return link.strip("'").replace('/', '-')
+    return link.strip("'")
 
 
 def sub_full_wiki_link(m):
@@ -84,32 +84,48 @@ def sub_table(m):
     return '\n%s\n' % '\n'.join(lines)
 
 
-def convert_one_page(name, version, time, author, text, comment):
+def convert_one_page(name, version, time, author, text, comment, save_src=False):
     # add possibility to exclude certain pages. --ah
     
     if name.startswith(tuple(excludepages)):
         print("Skipping " + name + " (version " + str(version) + ")")
         return False
+
+    if not os.path.exists(OUT_DIR):
+        os.makedirs(OUT_DIR)
+        
+    # Modification to create directory path when needed. --ah
+    if "/" in name:
+        try:
+            os.makedirs(OUT_DIR + os.path.dirname(name))
+        except:
+            pass
     
+    if save_src:
+        fp = open(OUT_DIR + ('%s.trac' % name), 'w', encoding="utf-8")
+        fp.write(text)
+        fp.close()
+        
+    text = re.sub(r'\[\[[a-zA-Z0-9]+\(.*\]\]', '\n', text)
     text = re.sub('\r\n', '\n', text)
     text = re.sub(r'{{{(.*?)}}}', r'`\1`', text)
     # below 2 line from https://gist.github.com/gazpachoking/9540849
-    text = re.sub(r'(?sm){{{\n(?:#!([a-z]+)\n)?(.*?)\n}}}', sub_fenced_block, text)
+    text = re.sub(r'(?sm){{{\n(?:#!([a-z]+)\n)?(.*?)\n\s*}}}', sub_fenced_block, text)
     text = re.sub(r'(?m)^(\|\|[^\n]+\|\| *\n?)+$', sub_table, text)
     
     def indent4(m):
         return '\n    ' + m.group(1).replace('\n', '\n    ')
     
-    text = re.sub(r'(?sm){{{\n(.*?)\n}}}', indent4, text)
+    text = re.sub(r'(?sm){{{\n(.*?)\n\s*}}}', indent4, text)
     # Modified lines below to allow sloppy trailing spaces --ah
     # text = re.sub(r'(?m)^====\s+(.*?)\s+====$', r'#### \1', text)
-    text = re.sub(r'(?m)^====\s+(.*?)\s+====\s*$', r'#### \1', text)
+    text = re.sub(r'(?m)^====\s+(.*?)\s+====\s*(#.*)?$', r'#### \1', text)
     # text = re.sub(r'(?m)^===\s+(.*?)\s+===$', r'### \1', text)
-    text = re.sub(r'(?m)^===\s+(.*?)\s+===\s*$', r'### \1', text)
+    text = re.sub(r'(?m)^===\s+(.*?)\s+===\s*(#.*)?$', r'### \1', text)
     # text = re.sub(r'(?m)^==\s+(.*?)\s+==$', r'## \1', text)
-    text = re.sub(r'(?m)^==\s+(.*?)\s+==\s*$', r'## \1', text)
+    text = re.sub(r'(?m)^==\s+(.*?)\s+==\s*(#.*)?$', r'## \1', text)
     # text = re.sub(r'(?m)^=\s+(.*?)\s+=$', r'# \1', text)
-    text = re.sub(r'(?m)^=\s+(.*?)\s+=\s*$', r'# \1', text)
+    text = re.sub(r'(?m)^=\s+(.*?)\s+=\s*(#.*)?$', r'# \1', text)
     text = re.sub(r'^       * ', r'****', text)
     text = re.sub(r'^     * ', r'***', text)
     text = re.sub(r'^   * ', r'**', text)
@@ -133,16 +149,6 @@ def convert_one_page(name, version, time, author, text, comment):
             line = re.sub(r'\'\'(.*?)\'\'', r'_\1_', line)
         a.append(line)
     text = '\n'.join(a)
-    
-    if not os.path.exists(OUT_DIR):
-        os.makedirs(OUT_DIR)
-        
-    # Modification to create directory path when needed. --ah
-    if "/" in name:
-        try:
-            os.makedirs(OUT_DIR + os.path.dirname(name))
-        except:
-            pass
     
     fp = open(OUT_DIR + ('%s.md' % name), 'w', encoding="utf-8")
     fp.write(text)
@@ -172,7 +178,7 @@ def main(specific_name=None):
         if specific_name and name != specific_name:
             continue
         
-        cnt += convert_one_page(name, version, time, author, text, comment)
+        cnt += convert_one_page(name, version, time, author, text, comment, save_src=specific_name is not None)
         
     print('Done! %d files written' % cnt)
 
@@ -182,5 +188,6 @@ if __name__ == '__main__':
     if "--git" in sys.argv:
         SQL = SQLgit
     
-    main(sys.argv[1] if len(sys.argv) >= 2 else None)
+    #main(sys.argv[1] if len(sys.argv) >= 2 else None)
+    main('PJSIP-Datasheet')
     
