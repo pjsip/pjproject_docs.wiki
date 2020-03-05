@@ -71,8 +71,8 @@ def sub_fenced_block(m):
     if m.group(1) == 'html':
         return '\n%s\n' % m.group(2)
     elif m.group(1):
-        return '```%s\n%s\n```' % (m.group(1), m.group(2))
-    return '```\n%s\n```' % m.group(2)
+        return '```%s\n%s\n%s```' % (m.group(1), m.group(2), m.group(3))
+    return '```\n%s\n%s```' % (m.group(2), m.group(3))
 
 
 def sub_table(m):
@@ -110,7 +110,7 @@ def convert_one_page(name, version, time, author, text, comment, save_src=False)
     text = re.sub('\r\n', '\n', text)
     text = re.sub(r'{{{(.*?)}}}', r'`\1`', text)
     # below 2 line from https://gist.github.com/gazpachoking/9540849
-    text = re.sub(r'(?sm){{{\n(?:#!([a-z]+)\n)?(.*?)\n\s*}}}', sub_fenced_block, text)
+    text = re.sub(r'(?sm){{{\n(?:#!([a-z]+)\n)?(.*?)\n(\s*)}}}', sub_fenced_block, text)
     text = re.sub(r'(?m)^(\|\|[^\n]+\|\| *\n?)+$', sub_table, text)
     
     def indent4(m):
@@ -141,12 +141,13 @@ def convert_one_page(name, version, time, author, text, comment, save_src=False)
             # line = re.sub(r'\'\'\'(.*?)\'\'\'', r'*\1*', line)
             # line = re.sub(r'\'\'(.*?)\'\'', r'_\1_', line)
             # --- above original replaced with parts from https://gist.github.com/gazpachoking/9540849
-            line = re.sub(r'(?<!\[)\[([^\s\[\]]+?)\]', sub_simple_wiki_link, line)
-            line = re.sub(r'\[([a-z]+?://[^\s\[\]]+)\s([^\[\]]+)\]', r'[\2](\1)', line)
-            line = re.sub(r'\[(wiki:?[^\s\[\]]+)\s([^\[\]]+)\]', sub_full_wiki_link, line)
-            line = re.sub(r'\!(([A-Z][a-z0-9]+){2,})', r'\1', line)
-            line = re.sub(r'\'\'\'(.*?)\'\'\'', r'*\1*', line)
-            line = re.sub(r'\'\'(.*?)\'\'', r'_\1_', line)
+            pass
+        line = re.sub(r'(?<!\[)\[([^\s\[\]]+?)\]', sub_simple_wiki_link, line)
+        line = re.sub(r'\[([a-z]+?://[^\s\[\]]+)\s([^\[\]]+)\]', r'[\2](\1)', line)
+        line = re.sub(r'\[(wiki:?[^\s\[\]]+)\s([^\[\]]+)\]', sub_full_wiki_link, line)
+        line = re.sub(r'\!(([A-Z][a-z0-9]+){2,})', r'\1', line)
+        line = re.sub(r'\'\'\'(.*?)\'\'\'', r'*\1*', line)
+        line = re.sub(r'\'\'(.*?)\'\'', r'_\1_', line)
         a.append(line)
     text = '\n'.join(a)
     
@@ -189,5 +190,5 @@ if __name__ == '__main__':
         SQL = SQLgit
     
     #main(sys.argv[1] if len(sys.argv) >= 2 else None)
-    main('PJSIP-Datasheet')
+    main('Getting-Started/Autoconf')
     

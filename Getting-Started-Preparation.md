@@ -31,7 +31,7 @@ A sample config_site.h file is also available in `pjlib/include/config_site_samp
 The simplest way is just to create an empty file, to use whetever default values set by the libraries.
 
 Another way to create the config_site.h file is to write something like the following:
-  	
+    
 ```
 // Uncomment to get minimum footprint (suitable for 1-2 concurrent calls only)
 //#define PJ_CONFIG_MINIMAL_SIZE
@@ -41,3 +41,4 @@ Another way to create the config_site.h file is to write something like the foll
 
 #include <pj/config_site_sample.h> 
 ```
+

@@ -1,3 +1,13 @@
+# Disk Space Requirements
+
+The building process needs:
+
+* about 50-60 MB of disk space to store the uncompressed source files, and
+* another 30-50 MB of additional space for building each target
+  * each Windows build configuration is a separate target
+* If you work directly using the version from git, the disk space needed may increase due to git files.
+
+
 # Getting the Source Code Distribution
 All libraries (PJLIB, PJLIB-UTIL, PJSIP, PJMEDIA, and PJMEDIA-CODEC) are currently distributed under a single source tree, collectively named as PJPROJECT or just PJ libraries. These libraries can be obtained by either downloading the release tarball or getting them from the GitHub repository.
 
